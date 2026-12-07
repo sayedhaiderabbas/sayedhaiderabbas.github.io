@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sayedhaiderabbas.github.io/sitemap.xml
