@@ -16,7 +16,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2365edff'/%3E%3Cpath d='M30 10H12L8 20H30L26 30H7' stroke='black' stroke-width='5' fill='none'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="portfolio.css" /><link
+    <link rel="stylesheet" href="portfolio.css?v=eclipse1" /><link
       rel="canonical"
       href="https://sayedhaiderabbas.github.io/"
     />
@@ -73,22 +73,11 @@
   <body id="home"
     ><header
       ><div class="wrap row"
-        ><a class="brand" href="#home" aria-label="Sayed Haider Abbas home"
-          ><svg viewBox="0 0 54 36" fill="currentColor">
-            <path
-              d="M9 2H32L27 10H13L11 14H26L15 34H0L4 26H11L13 22H0ZM35 2H44L37 14H42L49 2H54V9L40 34H31L38 22H33L26 34H17Z"
-            /></svg
-          >SHA<em>.io</em></a
-        >
-        <nav id="nav"
-          ><a href="#about">About</a><a href="#projects">Projects</a
-          ><a href="#soc">SOC Lab</a><a href="#experience">Experience</a></nav
-        ><button
-          class="console"
-          id="quick"
-          aria-label="Quick navigation"
-          aria-haspopup="dialog"
-          >Quick jump <span>Ctrl K</span></button
+        ><a href="#home" class="sha-logo" aria-label="SHA — Sayed Haider Abbas home"><svg viewBox="0 0 120 44" role="img" aria-label="SHA" fill="currentColor"><path d="M9 12H38L31 19H11L8 23H28L33 29 24 41H0L7 34H22L25 30H6L0 24Z"/><path d="M34 11L43 2V23H60V12H69V41H60V30H43V41H34Z"/><path fill-rule="evenodd" d="M68 41L88 12H98L119 41H88L83 34H103L93 20 79 41Z"/></svg></a>
+<nav id="nav"
+          ><a href="#home">Home</a><a href="#projects">Projects</a
+          ><a href="#soc">SOC Lab</a><a href="#experience">Experience</a
+          ><a class="mobileAbout" href="#about">About</a></nav
         ><a class="btn" href="#contact"
           >Let’s connect
           <span
@@ -113,38 +102,34 @@
     >
     <main
       ><div id="stage"
-        ><canvas id="waves" aria-hidden="true"></canvas
+        ><img
+          class="skyline"
+          fetchpriority="high"
+          src="eclipse.webp"
+          alt="Sayed Haider Abbas against a blue eclipse"
+          width="1672"
+          height="941" /><div class="flare"></div
+        ><small class="place">Islamabad, PK</small
         ><section class="wrap hero"
           ><div class="intro"
             ><div class="tag">Cybersecurity Student</div
             ><h1>Sayed Haider <em>Abbas</em></h1
             ><div class="lead">Aspiring SOC Analyst <b>/</b> Blue Team</div>
-            <p
-              ><span>CyberLegends Internship Experience</span> <b>|</b>
-              <span>Security Operations</span> <b>|</b>
-              <span>Incident Response</span> <b>|</b>
-              <span>Threat Detection</span> <b>|</b> <span>Networking</span>
-              <b>|</b> <span>Cybersecurity Enthusiast</span> <b>|</b>
-              <span>Linux</span></p
-            >
+            <p>Threat Detection <i>·</i> Incident Response <i>·</i> Linux</p>
             <div class="actions"
               ><a href="#projects" class="btn primary"
-                >View projects <span>↓</span></a
-              ><a href="#soc" class="btn"
-                >Try SOC lab
-                <span
-                  ><svg
-                    aria-hidden="true"
-                    width="15"
-                    height="15"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                  >
-                    <path d="M2 14 14 2M3 2H14V13" /></svg></span></a
-            ></div>
-            <div class="links"
+                >View projects
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                >
+                  <path d="M2 14 14 2M3 2H14V13" /></svg></a
+              ><a href="#soc" class="btn">Explore SOC lab</a></div
+            ><div class="links"
               ><a
                 href="https://www.linkedin.com/in/sayed-haider-abbas-4849bb425/"
                 title="LinkedIn"
@@ -180,101 +165,8 @@
                 >
                   <path
                     d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                  /></svg></a
-              ><a
-                href="https://www.facebook.com/share/1FK9M9RnDt/"
-                title="Facebook"
-                aria-label="Facebook"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 512 512"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"
-                  /></svg></a
-              ><a
-                href="https://www.tiktok.com/@haider..kazmi07"
-                title="TikTok"
-                aria-label="TikTok"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 448 512"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M448.5 209.9c-44 .1-87-13.6-122.8-39.2l0 178.7c0 33.1-10.1 65.4-29 92.6s-45.6 48-76.6 59.6-64.8 13.5-96.9 5.3-60.9-25.9-82.7-50.8-35.3-56-39-88.9 2.9-66.1 18.6-95.2 40-52.7 69.6-67.7 62.9-20.5 95.7-16l0 89.9c-15-4.7-31.1-4.6-46 .4s-27.9 14.6-37 27.3-14 28.1-13.9 43.9 5.2 31 14.5 43.7 22.4 22.1 37.4 26.9 31.1 4.8 46-.1 28-14.4 37.2-27.1 14.2-28.1 14.2-43.8l0-349.4 88 0c-.1 7.4 .6 14.9 1.9 22.2 3.1 16.3 9.4 31.9 18.7 45.7s21.3 25.6 35.2 34.6c19.9 13.1 43.2 20.1 67 20.1l0 87.4z"
-                  /></svg></a
-              ><a
-                href="https://hkcybertech.blogspot.com/"
-                title="HK CyberTech blog"
-                aria-label="HK CyberTech blog"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 448 512"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M162.4 196c4.8-4.9 6.2-5.1 36.4-5.1 27.2 0 28.1 .1 32.1 2.1 5.8 2.9 8.3 7 8.3 13.6 0 5.9-2.4 10-7.6 13.4-2.8 1.8-4.5 1.9-31.1 2.1-16.4 .1-29.5-.2-31.5-.8-10.3-2.9-14.1-17.7-6.6-25.3zm61.4 94.5c-53.9 0-55.8 .2-60.2 4.1-3.5 3.1-5.7 9.4-5.1 13.9 .7 4.7 4.8 10.1 9.2 12 2.2 1 14.1 1.7 56.3 1.2l47.9-.6 9.2-1.5c9-5.1 10.5-17.4 3.1-24.4-5.3-4.7-5-4.7-60.4-4.7zM447.2 420.6c-3.5 28.4-23 50.4-51.1 57.5-7.2 1.8-9.7 1.9-172.9 1.8-157.8 0-165.9-.1-172-1.8-8.4-2.2-15.6-5.5-22.3-10-5.6-3.8-13.9-11.8-17-16.4-3.8-5.6-8.2-15.3-10-22S0 420.3 0 256.3c0-163.1 0-166.6 1.8-173.7 6.3-24.7 25.9-43.6 51.2-49.2 7.3-1.6 332.1-1.9 340-.3 21.2 4.3 37.9 17.1 47.6 36.4 7.7 15.3 7-1.5 7.3 180.6 .2 115.8 0 164.5-.7 170.5zM361.8 235.4c-1.1-5-4.2-9.6-7.7-11.5-1.1-.6-8-1.3-15.5-1.7-12.4-.6-13.8-.8-17.8-3.1-6.2-3.6-7.9-7.6-8-18.3 0-20.4-8.5-39.4-25.3-56.5-12-12.2-25.3-20.5-40.6-25.1-3.6-1.1-11.8-1.5-39.2-1.8-42.9-.5-52.5 .4-67.1 6.2-27 10.7-46.3 33.4-53.4 62.4-1.3 5.4-1.6 14.2-1.9 64.3-.4 62.8 0 72.1 4 84.5 9.7 30.7 37.1 53.4 64.6 58.4 9.2 1.7 122.2 2.1 133.7 .5 20.1-2.7 35.9-10.8 50.7-25.9 10.7-10.9 17.4-22.8 21.8-38.5 3.2-10.9 2.9-88.4 1.7-93.9z"
-                  /></svg></a></div></div
-          ><figure
-            ><canvas
-              id="sphere"
-              aria-label="Decorative globe with illustrative network routes. Drag horizontally to rotate."
-            ></canvas
-            ><svg
-              class="orbit"
-              viewBox="0 0 400 400"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle
-                cx="200"
-                cy="200"
-                r="188"
-                stroke="#79dfffaa"
-                stroke-dasharray="1 5"
-                stroke-width="5"
-              />
-              <circle
-                cx="200"
-                cy="200"
-                r="196"
-                stroke="#61dfff"
-                stroke-dasharray="95 22 2 9 2 9 185 88"
-                stroke-width="1.5"
-              />
-              <circle cx="200" cy="4" r="4" fill="#b9ffff" />
-              <circle cx="200" cy="396" r="4" fill="#b9ffff" /></svg
-            ><div class="photo"
-              ><img
-                width="1536"
-                height="1536"
-                alt="Sayed Haider Abbas in a black jacket"
-                src="haider.webp"
-                fetchpriority="high" /></div
-            ><div class="frame"></div
-            ><figcaption
-              ><span><i class="dot"></i>Islamabad, PK</span
-              ><span class="bars"></span></figcaption
-            ><span class="edge">SHA &nbsp; // &nbsp; BLUE TEAM &nbsp; 01</span
-            ><i class="idline"></i
-            ><button id="switcher" aria-pressed="false"
-              ><svg
-                width="17"
-                height="17"
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-              >
-                <circle cx="10" cy="10" r="9" />
-                <ellipse cx="10" cy="10" rx="4" ry="9" />
-                <path d="M1 10H19" /></svg
-              ><span>Explore globe</span></button
-            ></figure
-          ></section
-        ></div
-      >
+                  /></svg></a></div></div></section
+      ></div>
       <div class="ticker" id="skills"
         ><div class="wrap row"
           ><span
@@ -315,6 +207,7 @@
             >
               <path d="M3 4H21V11H3ZM3 14H21V21H3ZM6 7H9M6 17H9" /></svg
             >Networking</span
+          ><button id="quick" aria-haspopup="dialog">Quick jump</button
           ><button id="pause">Pause motion</button></div
         ></div
       >
@@ -428,6 +321,63 @@
               >I like the moment when a single event becomes a timeline. What
               happened before the alert? Which account was involved? What
               evidence would change my mind?</p
+            ><div id="globe"
+              ><canvas id="waves" aria-hidden="true"></canvas
+              ><figure
+                ><canvas
+                  id="sphere"
+                  aria-label="Decorative globe with illustrative network routes. Drag horizontally to rotate."
+                ></canvas
+                ><svg
+                  class="orbit"
+                  viewBox="0 0 400 400"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="188"
+                    stroke="#79dfffaa"
+                    stroke-dasharray="1 5"
+                    stroke-width="5"
+                  />
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="196"
+                    stroke="#61dfff"
+                    stroke-dasharray="95 22 2 9 2 9 185 88"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="200" cy="4" r="4" fill="#b9ffff" />
+                  <circle cx="200" cy="396" r="4" fill="#b9ffff" /></svg
+                ><div class="photo"
+                  ><img
+                    width="1536"
+                    height="1536"
+                    alt="Sayed Haider Abbas in a black jacket"
+                    src="haider.webp"
+                    loading="lazy" /></div
+                ><div class="frame"></div
+                ><figcaption
+                  ><span><i class="dot"></i>Islamabad, PK</span
+                  ><span class="bars"></span></figcaption
+                ><span class="edge">Blue Team</span><i class="idline"></i
+                ><button id="switcher" aria-pressed="false"
+                  ><svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle cx="10" cy="10" r="9" />
+                    <ellipse cx="10" cy="10" rx="4" ry="9" />
+                    <path d="M1 10H19" /></svg
+                  ><span>Explore globe</span></button
+                ></figure
+              ></div
             ></div
           ><div
             ><div class="entry"
@@ -659,5 +609,5 @@
       /><div id="results"></div
       ><small id="empty" hidden>No matching section</small></dialog
     >
-    <script src="portfolio.js"></script></body
+    <script src="portfolio.js?v=eclipse1"></script></body
 ></html>

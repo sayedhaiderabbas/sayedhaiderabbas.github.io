@@ -387,8 +387,33 @@ motion.onchange = () => setStop(motion.matches);
 new IntersectionObserver(([e]) => {
   active = e.isIntersecting;
   restart();
-}).observe(el("stage"));
+}).observe(el("globe"));
 window.addEventListener("resize", layout);
 document.addEventListener("visibilitychange", restart);
 layout();
 setStop(stop);
+
+const homeLinks = [...nav.querySelectorAll("a")];
+function highlight() {
+  const current = homeLinks
+    .filter(
+      (a) => document.querySelector(a.hash).getBoundingClientRect().top <= 100,
+    )
+    .sort(
+      (a, b) =>
+        document.querySelector(b.hash).getBoundingClientRect().top -
+        document.querySelector(a.hash).getBoundingClientRect().top,
+    )[0];
+  homeLinks.forEach((a) => a.classList.toggle("here", a === current));
+  document.querySelector("header").classList.toggle("scrolled", scrollY > 30);
+}
+highlight();
+addEventListener("scroll", highlight, { passive: true });
+function followPreviousLinks() {
+  const link = { lab: "soc", research: "projects", expertise: "skills" }[
+    location.hash.slice(1)
+  ];
+  if (typeof link === "string") el(link)?.scrollIntoView();
+}
+addEventListener("hashchange", followPreviousLinks);
+followPreviousLinks();
