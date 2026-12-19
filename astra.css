@@ -1,0 +1,38 @@
+@font-face{font-family:Anton;src:url(anton.ttf);font-display:swap}
+body{--o:#ff654f;--b:#372624;background:#080707;color:#fffaf6}
+header,header.scrolled{background:#070606f7}
+header .btn, header .btn:hover{background:#140f0e;border-color:#7a5248;color:#fff}
+nav a.here:after{background:var(--o)}
+#stage{position:relative;height:clamp(580px,calc(100svh - 155px),900px);background:#040303;padding:0;overflow:hidden}
+.portrait{position:absolute;right:-5%;height:109%;width:61%;object-fit:cover;object-position:50% 30%;top:0;mask-image:linear-gradient(to right,transparent,black 24%,black 92%,transparent)}
+#astra{position:absolute;top:0;left:0;width:56%;height:78%;touch-action:pan-y;mask-image:radial-gradient(ellipse,#000 55%,transparent 74%)}
+.focus{position:absolute;bottom:6%;width:56%;text-align:center}
+.focus h1{all:unset;display:block;font:600 clamp(20px,2vw,32px) Arial;letter-spacing:-.04em;color:white}
+.focus p{font:clamp(14px,1.25vw,20px)/1.5 Arial;margin:8px 0 22px;color:#e5d8d5}
+.focus span,.motto em,#about a{color:#ff705b}
+.go,.sequence,.deck{display:flex;justify-content:center;align-items:center;gap:22px}
+.go a{font:600 15px Arial;border-radius:30px;padding:15px 22px;border:1px solid #765048}
+.go a:first-child{background:#ff523b;color:#140504;border-color:#ff523b}
+.go a:hover{background:white;color:black}
+.deck{padding:0 5%;min-height:74px;background:#0e0b0a;border-block:1px solid var(--b);justify-content:space-between}
+.deck button,#pause{color:#cdc0bc;font:12px monospace;letter-spacing:.05em;padding:14px 0;background:none;border:none}
+.sequence button[aria-pressed=true],.deck button:hover{color:#ff725c}
+#pause:before{color:#ff634a}
+#about p,#experience p{line-height:1.68;color:#d9cfca}
+.motto{font:clamp(29px,4.6vw,72px)/1.2 Anton;color:#fff;margin:75px 0;text-transform:uppercase}
+.motto em{font-style:normal}
+#projects article,.cases button,#soc .panel,.tags span,dialog{background:#161110;border-color:#392d2b}
+#projects .art{background:#100d0d;filter:hue-rotate(160deg)}
+#about .photo img{filter:none}
+@media(max-width:800px){
+#nav.open{background:#100d0d}
+#stage{height:clamp(596px,calc(100svh - 138px),850px)}
+.portrait{width:100%;height:60%;right:0;object-position:50% 22%;mask-image:linear-gradient(#000 54%,transparent 95%)}
+#astra{width:100%;top:32%;height:47%;mix-blend-mode:screen;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+.focus{width:100%;bottom:4%}.focus p{font-size:clamp(12px,3.45vw,16px);margin:7px 0 15px}
+.go{gap:12px}.go a{font-size:13px;padding:13px 15px}
+.deck{padding:0 4%;gap:4px;min-height:65px}.sequence{gap:13px}
+.deck button,#pause{font-size:clamp(9px,2.5vw,12px);letter-spacing:0}
+#pause:before{display:none}
+}
+.focus p{max-width:none;text-align:center} @media(min-width:801px){#astra{mask-image:radial-gradient(ellipse,#000 65%,transparent 76%)}}
