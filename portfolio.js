@@ -417,3 +417,355 @@ function followPreviousLinks() {
 }
 addEventListener("hashchange", followPreviousLinks);
 followPreviousLinks();
+(() => {
+  const canvas = document.getElementById("glass"),
+    c = canvas.getContext("2d"),
+    photo = document.querySelector("img"),
+    { sin, cos, PI, pow } = Math,
+    T = 2 * PI,
+    ivory = "#fff6e5",
+    gold = "#ffbe69",
+    gray = "#cbc1b5",
+    dark = "#0b090a";
+  let seed = 574,
+    rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647,
+    stars = Array.from({ length: 720 }, () => [
+      rand() * 1600,
+      rand() * 900,
+      rand(),
+      rand() * T,
+    ]);
+  function fill(f) {
+    c.fillStyle = f;
+    c.fill();
+  }
+  function stroke(f, w = 1) {
+    c.strokeStyle = f;
+    c.lineWidth = w;
+    c.stroke();
+  }
+  function circle(x, y, r, f, w = 0) {
+    c.beginPath();
+    c.arc(x, y, r, 0, T);
+    w ? stroke(f, w) : fill(f);
+  }
+  function line(x, y, u, v, f, w = 1) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(u, v);
+    stroke(f, w);
+  }
+  function glow(x, y, r, f) {
+    let g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, f);
+    g.addColorStop(1, f.slice(0, 7) + "00");
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  function grad(x, y, u, v, list) {
+    let g = c.createLinearGradient(x, y, u, v);
+    list.forEach((s, i) => g.addColorStop(i / (list.length - 1), s));
+    return g;
+  }
+  const snow = "#faf9ff",
+    lav = "#d1bcff",
+    mint = "#84fef1",
+    muted = "#bcb9d5";
+  function poly(pts, col, w = 0) {
+    c.beginPath();
+    pts.forEach(([x, y]) => c.lineTo(x, y));
+    c.closePath();
+    w ? stroke(col, w) : fill(col);
+  }
+  function ray(x, y, v) {
+    c.save();
+    c.translate(x, y);
+    c.globalCompositeOperation = "lighter";
+    c.scale(v, v);
+    glow(0, 0, 56, "#702bff66");
+    glow(0, 0, 19, "#2099ffd0");
+    circle(0, 0, 3, snow);
+    c.scale(1, 0.035);
+    glow(0, 0, 94, "#adceffdc");
+    c.restore();
+  }
+  function render(t, m) {
+    let p = (t * T) / 12,
+      pulse = sin(p * 3);
+    c.fillStyle = "#070611";
+    c.fillRect(0, 0, 1600, 900);
+    glow(1240, 448, 780, "#4621a690");
+    glow(1500, 700, 580, "#103c6588");
+    glow(410, 860, 560, "#28164b66");
+    for (let [x, y, z, b] of stars) {
+      if (x < 760 && z < 0.85) continue;
+      c.globalAlpha = 0.26 + 0.2 * cos(p * 2 + b);
+      circle(x + 14 * sin(p + b), y + 24 * cos(p + b), z * 1.24 + 0.13, snow);
+    }
+    c.globalAlpha = 1;
+    c.save();
+    c.beginPath();
+    c.rect(0, 99, 1600, 690);
+    c.clip();
+    function ribbon(j, front) {
+      let v = j / 55,
+        x0 = front ? 530 : 480;
+      c.beginPath();
+      for (let x = x0; x <= 1610; x += 8) {
+        const u = (x - x0) / (1600 - x0),
+          y = front
+            ? 730 +
+              40 * sin(u * 7 + p + v * 1.7) -
+              u * 185 +
+              v * (40 + 44 * sin(p + u * 10)) +
+              102 * sin(6 * u + p + v * 0.4)
+            : 500 -
+              120 * cos(6 * u - p + v * 0.78) +
+              v * 110 -
+              100 * u +
+              75 * sin(u * 10 + p * 2);
+        c.lineTo(x, y);
+      }
+      stroke(
+        grad(x0, 0, 1600, 0, [
+          "#3c196000",
+          "#9857ff0e",
+          front ? "#aa69ff56" : "#985afe39",
+          "#679cff40",
+          "#5aeae986",
+        ]),
+        j % 11 ? 0.9 : 1.75,
+      );
+    }
+    for (let j = 0; j < 55; j++) ribbon(j, false);
+    let cx = 1155 + 20 * sin(p),
+      cy = 453 + 13 * cos(p * 2);
+    c.save();
+    c.translate(cx, cy);
+    c.scale(0.91 - 0.12 * m, 0.91 - 0.12 * m);
+    const a = 0.35 + 0.38 * sin(p) + m * 1.75,
+      tilt = -0.28 + 0.16 * cos(2 * p),
+      roll = -0.1 + 0.15 * sin(p) + m * 0.32;
+    function project([x, y, z]) {
+      let u = x * cos(a) + z * sin(a),
+        d = z * cos(a) - x * sin(a),
+        v = y * cos(tilt) - d * sin(tilt),
+        w = d * cos(tilt) + y * sin(tilt),
+        f = 1070 / (1070 - w);
+      return [
+        (u * cos(roll) - v * sin(roll)) * f,
+        (u * sin(roll) + v * cos(roll)) * f,
+        w,
+      ];
+    }
+    let corners = [
+        [0, -299],
+        [289, 203],
+        [-289, 203],
+      ],
+      faces = [];
+    const coord = (i, r, z) => [corners[i][0] * r, corners[i][1] * r, z];
+    for (let j = 0; j < 3; j++) {
+      let r = 1 - j * 0.235,
+        z = (j - 1) * m * 169;
+      let track = [
+        [r - 0.027, z - 50],
+        [r, z - 38],
+        [r, z + 38],
+        [r - 0.027, z + 50],
+        [r - 0.155, z + 50],
+        [r - 0.184, z + 37],
+        [r - 0.184, z - 37],
+        [r - 0.155, z - 50],
+      ];
+      for (let i = 0; i < 3; i++)
+        for (let k = 0; k < 8; k++) {
+          let pts = [
+            [i, k],
+            [(i + 1) % 3, k],
+            [(i + 1) % 3, (k + 1) % 8],
+            [i, (k + 1) % 8],
+          ].map(([q, l]) => project(coord(q, ...track[l])));
+          faces.push({
+            pts,
+            k,
+            i,
+            j,
+            depth: pts.reduce((sum, q) => sum + q[2], 0) / 4,
+          });
+        }
+    }
+    faces.sort((a, b) => a.depth - b.depth);
+    glow(0, 0, 375, "#5e26ff88");
+    for (let { pts, k, i, j, depth } of faces) {
+      let [A, B, C, D] = pts,
+        ref = (sin(p * 2 + i * 3 + k + j) + 1) * 0.5,
+        side = k === 1 || k === 5;
+      let g = c.createLinearGradient(A[0], A[1], B[0], B[1]);
+      let colors = side
+        ? ["#fbb8ffcc", "#5224b8de", "#080a30f5", "#301d70ed", "#74c7ffb5"]
+        : k % 2
+          ? ["#82fffed9", "#552bbeaa", "#1c124bcf", "#9465ffac", "#ffcaffef"]
+          : ["#ffe5fffc", "#6e9affcc", "#452cffcc", "#e783ffed", "#aafffffe"];
+      colors.forEach((s, n) =>
+        g.addColorStop(
+          [0, 0.08 + ref * 0.21, 0.24 + ref * 0.52, 0.76 + ref * 0.18, 1][n],
+          s,
+        ),
+      );
+      poly(pts, g);
+      poly(pts, k % 2 ? "#bacdff74" : "#fffaff9a", k % 2 ? 0.7 : 1.35);
+      if (k === 3 || k === 5) {
+        c.save();
+        c.clip();
+        let u = ref * 1.45 - 0.23,
+          x = A[0] + (B[0] - A[0]) * u,
+          y = A[1] + (B[1] - A[1]) * u;
+        glow(x, y, 105, "#a5e8ffb8");
+        for (let l = 0; l < 4; l++)
+          line(
+            x - 35 + l * 6,
+            y - 77,
+            x + 35 + l * 6,
+            y + 77,
+            "#fffaff55",
+            l === 1 ? 8 : 1,
+          );
+        c.restore();
+      }
+    }
+    let core = project([0, 21, 0]);
+    glow(core[0], core[1], 82, "#ca54ffbb");
+    ray(...core.slice(0, 2), 1.6);
+    for (let i = 0; i < 3; i++) {
+      let [x, y] = project(coord(i, 0.975, 50 - 169 * m));
+      ray(x, y, 0.86 + 0.3 * sin(p * 3 + i));
+    }
+    c.restore();
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    const yy = cy + 20;
+    for (let i = 0; i < 6; i++)
+      line(
+        670,
+        yy + 82,
+        cx,
+        yy,
+        grad(670, 0, cx, 0, ["#6235ff00", "#793eff22", "#a9ddffab"]),
+        [29, 17, 8, 4, 2, 1][i],
+      );
+    for (let j = 0; j < 7; j++) {
+      let col = [
+        "#ee3772",
+        "#ff8d43",
+        "#f8df76",
+        "#5dfdcb",
+        "#299fff",
+        "#7645ff",
+        "#b74eff",
+      ][j];
+      let y = yy - 211 + sin(p * 2) * 40 + j * 33;
+      poly(
+        [
+          [cx, yy],
+          [1600, y - 14],
+          [1600, y + 15],
+        ],
+        grad(cx, 0, 1600, 0, [col + "55", col + "26", col + "00"]),
+      );
+      line(
+        cx,
+        yy,
+        1600,
+        y,
+        grad(cx, 0, 1600, 0, [col + "af", col + "63", col + "13"]),
+        1.8,
+      );
+      let f = (t * 0.5 + j * 0.27) % 1;
+      circle(cx + (1600 - cx) * f, yy + (y - yy) * f, 1.8, col);
+    }
+    c.restore();
+    for (let j = 0; j < 48; j++) ribbon(j, true);
+    c.restore();
+  }
+
+  const stage = el("stage"),
+    next = el("slide"),
+    area = document.querySelector(".slides"),
+    bars = el("equalizer");
+  for (let i = 0; i < 54; i++) {
+    let b = document.createElement("i");
+    b.style.animationDelay = -i * 0.13 + "s";
+    bars.append(b);
+  }
+  let time = 1,
+    elapsed = 0,
+    work = false,
+    value = 0,
+    last = 0,
+    request,
+    onscreen = true,
+    hold = false;
+  function flip(on) {
+    work = on;
+    elapsed = 0;
+    stage.classList.toggle("work", on);
+    area.firstElementChild.inert = on;
+    area.lastElementChild.inert = !on;
+    next.textContent = on ? "PRISM / 02" : "PRISM / 01";
+    if (stop) {
+      value = +on;
+      render(time, value);
+    }
+  }
+  next.onclick = () => flip(!work);
+  el("back").onclick = () => {
+    flip(false);
+    next.focus({ preventScroll: true });
+  };
+  el("notes").onclick = () =>
+    (document.querySelector("#phantom details").open = true);
+  area.onpointerenter = (e) => {
+    if (e.pointerType === "mouse") hold = true;
+  };
+  area.onpointerleave = () => (hold = false);
+  function draw(t) {
+    const dt = Math.min(0.08, (t - last) / 1000);
+    if (dt >= 0.032) {
+      last = t;
+      time = (time + dt) % 12;
+      if (!hold && !area.matches(":focus-within")) {
+        elapsed += dt;
+        if (elapsed > (work ? 5.8 : 7.4)) flip(!work);
+      }
+      value += (+work - value) * (1 - Math.exp(-dt * 5));
+      render(time, value);
+    }
+    request = requestAnimationFrame(draw);
+  }
+  function sync() {
+    cancelAnimationFrame(request);
+    if (stop) value = +work;
+    render(time, value);
+    if (!stop && onscreen && !document.hidden)
+      request = requestAnimationFrame(draw);
+  }
+  function resize() {
+    let ratio = Math.min(1.2, (canvas.clientWidth * devicePixelRatio) / 1600);
+    canvas.width = Math.round(1600 * ratio);
+    canvas.height = Math.round(690 * ratio);
+    c.setTransform(ratio, 0, 0, ratio, 0, -99 * ratio);
+    sync();
+  }
+  new IntersectionObserver(([e]) => {
+    onscreen = e.isIntersecting;
+    sync();
+  }).observe(stage);
+  new MutationObserver(sync).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", sync);
+  resize();
+})();

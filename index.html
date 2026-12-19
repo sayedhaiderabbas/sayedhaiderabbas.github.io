@@ -16,7 +16,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2365edff'/%3E%3Cpath d='M30 10H12L8 20H30L26 30H7' stroke='black' stroke-width='5' fill='none'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="portfolio.css?v=eclipse1" /><link
+    <link rel="stylesheet" href="portfolio.css?v=prism2" /><link
       rel="canonical"
       href="https://sayedhaiderabbas.github.io/"
     />
@@ -73,8 +73,26 @@
   <body id="home"
     ><header
       ><div class="wrap row"
-        ><a href="#home" class="sha-logo" aria-label="SHA — Sayed Haider Abbas home"><svg viewBox="0 0 120 44" role="img" aria-label="SHA" fill="currentColor"><path d="M9 12H38L31 19H11L8 23H28L33 29 24 41H0L7 34H22L25 30H6L0 24Z"/><path d="M34 11L43 2V23H60V12H69V41H60V30H43V41H34Z"/><path fill-rule="evenodd" d="M68 41L88 12H98L119 41H88L83 34H103L93 20 79 41Z"/></svg></a>
-<nav id="nav"
+        ><a
+          href="#home"
+          class="sha-logo"
+          aria-label="SHA — Sayed Haider Abbas home"
+          ><svg
+            viewBox="0 0 120 44"
+            role="img"
+            aria-label="SHA"
+            fill="currentColor"
+          >
+            <path
+              d="M9 12H38L31 19H11L8 23H28L33 29 24 41H0L7 34H22L25 30H6L0 24Z"
+            />
+            <path d="M34 11L43 2V23H60V12H69V41H60V30H43V41H34Z" />
+            <path
+              fill-rule="evenodd"
+              d="M68 41L88 12H98L119 41H88L83 34H103L93 20 79 41Z"
+            /></svg
+        ></a>
+        <nav id="nav"
           ><a href="#home">Home</a><a href="#projects">Projects</a
           ><a href="#soc">SOC Lab</a><a href="#experience">Experience</a
           ><a class="mobileAbout" href="#about">About</a></nav
@@ -102,113 +120,110 @@
     >
     <main
       ><div id="stage"
-        ><img
-          class="skyline"
-          fetchpriority="high"
-          src="eclipse.webp"
-          alt="Sayed Haider Abbas against a blue eclipse"
-          width="1672"
-          height="941" /><div class="flare"></div
-        ><small class="place">Islamabad, PK</small
+        ><canvas id="glass" aria-hidden="true"></canvas
         ><section class="wrap hero"
-          ><div class="intro"
-            ><div class="tag">Cybersecurity Student</div
-            ><h1>Sayed Haider <em>Abbas</em></h1
-            ><div class="lead">Aspiring SOC Analyst <b>/</b> Blue Team</div>
-            <p>Threat Detection <i>·</i> Incident Response <i>·</i> Linux</p>
-            <div class="actions"
-              ><a href="#projects" class="btn primary"
-                >View projects
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
+          ><div class="intro">
+            <a href="#about" class="identity"
+              ><img
+                src="haider.webp"
+                width="96"
+                height="96"
+                fetchpriority="high"
+                alt="Sayed Haider Abbas"
+              /><span>Sayed Haider Abbas<small>ISLAMABAD, PK</small></span></a
+            >
+            <div class="slides">
+              <div class="profile-slide">
+                <div class="tag">Cybersecurity Student</div>
+                <h1>Sayed Haider <em>Abbas.</em></h1>
+                <div class="lead"
+                  >Aspiring SOC Analyst &nbsp;/&nbsp; Blue Team</div
                 >
-                  <path d="M2 14 14 2M3 2H14V13" /></svg></a
-              ><a href="#soc" class="btn">Explore SOC lab</a></div
-            ><div class="links"
-              ><a
-                href="https://www.linkedin.com/in/sayed-haider-abbas-4849bb425/"
-                title="LinkedIn"
-                aria-label="LinkedIn"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 448 512"
-                  fill="currentColor"
+                <p
+                  >Threat detection &nbsp; · &nbsp; Incident response &nbsp; ·
+                  &nbsp; Linux</p
                 >
-                  <path
-                    d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
-                  /></svg></a
-              ><a
-                href="https://github.com/sayedhaiderabbas"
-                title="GitHub"
-                aria-label="GitHub"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 512 512"
-                  fill="currentColor"
+                <div class="actions"
+                  ><a href="#projects" class="btn primary"
+                    >View projects
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    >
+                      <path d="M2 14 14 2M3 2H14V13" /></svg></a
+                  ><a href="#soc" class="btn">Explore SOC lab</a></div
+                ></div
+              >
+              <div class="work-slide" inert>
+                <div class="tag">01 / Research prototype</div>
+                <h2>PHANTOM-X <em>Defense.</em></h2>
+                <div class="lead">Adaptive defense and recovery</div>
+                <p
+                  >Endpoint events &nbsp; · &nbsp; Detection rules &nbsp; ·
+                  &nbsp; Isolation</p
                 >
-                  <path
-                    d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
-                  /></svg></a
-              ><a
-                href="https://www.instagram.com/sayedhaider__abbas/"
-                title="Instagram"
-                aria-label="Instagram"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 448 512"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                  /></svg></a></div></div></section
-      ></div>
+                <div class="actions"
+                  ><a href="#phantom" class="btn primary" id="notes"
+                    >Project notes ↗</a
+                  ><button id="back" class="btn">Back to profile</button></div
+                ></div
+              >
+            </div></div
+          ></section
+        ></div
+      >
       <div class="ticker" id="skills"
         ><div class="wrap row"
-          ><span
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path
-                d="M12 2L3 6V12Q3 19 12 22Q21 19 21 12V6ZM8 12L11 15 16 9"
-              /></svg
-            >Blue Team</span
-          ><span
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M1 12H6L10 3 14 21 18 12H23" /></svg
-            >Detection</span
-          ><span
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M3 5L11 12 3 19M13 19H22" /></svg
-            >Linux</span
-          ><span
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-            >
-              <path d="M3 4H21V11H3ZM3 14H21V21H3ZM6 7H9M6 17H9" /></svg
-            >Networking</span
-          ><button id="quick" aria-haspopup="dialog">Quick jump</button
-          ><button id="pause">Pause motion</button></div
+          ><div class="links"
+            ><a
+              href="https://www.linkedin.com/in/sayed-haider-abbas-4849bb425/"
+              title="LinkedIn"
+              aria-label="LinkedIn"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 448 512"
+                fill="currentColor"
+              >
+                <path
+                  d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"
+                /></svg></a
+            ><a
+              href="https://github.com/sayedhaiderabbas"
+              title="GitHub"
+              aria-label="GitHub"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 512 512"
+                fill="currentColor"
+              >
+                <path
+                  d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                /></svg></a
+            ><a
+              href="https://www.instagram.com/sayedhaider__abbas/"
+              title="Instagram"
+              aria-label="Instagram"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 448 512"
+                fill="currentColor"
+              >
+                <path
+                  d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                /></svg></a
+          ></div>
+          <div id="equalizer" aria-hidden="true"></div
+          ><div class="controls"
+            ><button
+              id="slide"
+              aria-label="Switch between profile and PHANTOM-X"
+              >PRISM / 01</button
+            ><button id="pause">Pause motion</button></div
+          ></div
         ></div
       >
       <div class="wrap"
@@ -216,7 +231,7 @@
           ><div class="tag">01 / Selected work</div
           ><h2>Projects &amp; research<em>.</em></h2
           ><div class="cards">
-            <article
+            <article id="phantom"
               ><div class="art"
                 ><svg viewBox="0 0 340 160">
                   <g id="layers">
@@ -587,7 +602,8 @@
                 >
                   <path d="M2 14 14 2M3 2H14V13" /></svg></em></a></div
         ></section>
-        <footer
+        <button id="quick" aria-haspopup="dialog">Quick jump · Ctrl K</button
+        ><footer
           ><div class="row"
             >© 2026 Sayed Haider Abbas<a
               href="https://github.com/sayedhaiderabbas/sayedhaiderabbas.github.io"
@@ -609,5 +625,5 @@
       /><div id="results"></div
       ><small id="empty" hidden>No matching section</small></dialog
     >
-    <script src="portfolio.js?v=eclipse1"></script></body
+    <script src="portfolio.js?v=prism2"></script></body
 ></html>
